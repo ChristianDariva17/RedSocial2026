@@ -1,0 +1,28 @@
+<section class="page-shell page-shell-standard" aria-labelledby="page-title">
+  <div class="page-stack">
+    <div class="page-hero page-hero-split">
+      <div class="page-hero-content">
+        <div class="section-kicker mb-2">Buscar</div>
+        <h1 class="page-title mb-3" id="page-title">Buscar con <span class="page-title-emphasis">resultados claros</span></h1>
+        <p class="page-copy mb-0">V1 sigue limitado a usuarios y contactos, pero ahora la búsqueda se integra visualmente con la misma jerarquía, cards y estados vacíos del resto del sistema.</p>
+      </div>
+      <div class="hero-metrics-grid">
+        <div class="hero-stat-card"><strong><%= query ? query.length : 0 %></strong><span>caracteres escaneados</span></div>
+        <div class="hero-stat-card"><strong>V1</strong><span>alcance acotado a personas</span></div>
+      </div>
+    </div>
+    <div class="page-section-stack">
+      <div class="card border-0 shadow-sm search-panel">
+        <div class="card-body p-4">
+          <form class="row g-3 align-items-stretch search-form-row" action="/search" method="get" data-search-form>
+            <div class="col-lg-9 col-xl-10"><label class="visually-hidden" for="search-page-input">Buscá por nombre, username, email o ubicación</label><input id="search-page-input" class="form-control form-control-lg" type="search" name="q" value="<%= query %>" placeholder="Buscá por nombre, username, email o ubicación" data-search-input /></div>
+            <div class="col-sm-4 col-lg-3 col-xl-2"><button class="btn btn-primary btn-lg w-100 h-100" type="submit">Buscar</button></div>
+          </form>
+        </div>
+      </div>
+      <div id="searchResults" class="results-shell" aria-live="polite" aria-busy="false">
+        <%- include('../../partials/search-results', { query, results, currentUser }) %>
+      </div>
+    </div>
+  </div>
+</section>

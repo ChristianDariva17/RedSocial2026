@@ -1,0 +1,30 @@
+<article class="card border-0 shadow-sm h-100 contact-card" role="listitem">
+  <div class="card-body p-4 contact-card-body">
+    <div class="d-flex gap-3 align-items-start">
+      <img class="avatar" src="<%= user.avatarUrl %>" alt="Avatar de <%= user.displayName %>" />
+      <div class="flex-grow-1">
+        <div class="contact-card-top">
+          <div>
+            <span class="contact-badge mb-2"><%= user.isContact ? 'contacto' : 'sugerencia' %></span>
+            <a href="/profile/<%= user.username %>" class="fw-semibold text-dark contact-link d-block"><%= user.displayName %></a>
+            <div class="small text-secondary">@<%= user.username %> · <%= user.location %></div>
+          </div>
+          <div class="contact-card-actions">
+            <button class="btn btn-light rounded-pill contact-favorite-btn <%= user.isFavoriteContact ? 'active' : '' %>" data-contact-favorite="<%= user.id %>" aria-pressed="<%= user.isFavoriteContact ? 'true' : 'false' %>" aria-label="<%= user.isFavoriteContact ? 'Quitar de favoritos' : 'Guardar en favoritos' %> a <%= user.displayName %>">
+              <i class="bi <%= user.isFavoriteContact ? 'bi-heart-fill' : 'bi-heart' %>" aria-hidden="true"></i>
+              <span class="visually-hidden"><%= user.isFavoriteContact ? 'Quitar de favoritos' : 'Guardar en favoritos' %></span>
+            </button>
+          </div>
+        </div>
+        <p class="text-secondary mt-3 mb-3 contact-card-copy"><%= user.bio %></p>
+        <% if (showAddAction) { %>
+          <form method="post" action="/connections/<%= user.id %>">
+            <button class="btn btn-outline-primary rounded-pill" type="submit"><i class="bi bi-person-plus me-1"></i>Agregar a contactos</button>
+          </form>
+        <% } else { %>
+          <span class="badge badge-soft-neutral rounded-pill">Contacto activo</span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</article>

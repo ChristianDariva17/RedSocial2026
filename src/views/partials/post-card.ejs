@@ -1,0 +1,20 @@
+<article class="card border-0 shadow-sm post-card" role="listitem" data-post-card="<%= post.id %>">
+  <div class="card-body p-4">
+    <div class="post-card-meta mb-3">
+      <div class="post-stamp">
+        <img class="avatar" src="<%= post.author.avatarUrl %>" alt="Avatar de <%= post.author.displayName %>" />
+        <div class="flex-grow-1 min-w-0">
+          <a class="fw-semibold text-dark post-author-link" href="/profile/<%= post.author.username %>"><%= post.author.displayName %></a>
+          <div class="post-meta-line">@<%= post.author.username %> · <%= new Date(post.createdAt).toLocaleString('es-AR') %></div>
+        </div>
+      </div>
+    </div>
+    <p class="mb-3 fs-6 post-copy"><%= post.content %></p>
+    <% if (post.imageUrl) { %>
+      <div class="post-media-frame mb-3">
+        <img class="img-fluid w-100 object-cover" src="<%= post.imageUrl %>" alt="Imagen de la publicación de <%= post.author.displayName %><%= post.content ? ': ' + post.content.substring(0, 80) : '' %>" />
+      </div>
+    <% } %>
+    <%- include('./post-actions', { post }) %>
+  </div>
+</article>

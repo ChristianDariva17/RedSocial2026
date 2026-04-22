@@ -1,0 +1,13 @@
+<div class="post-actions-bar mt-3">
+  <div class="d-flex gap-2 flex-wrap">
+    <button class="btn btn-light rounded-pill post-like-btn <%= post.likedByViewer ? 'active' : '' %>" data-post-like="<%= post.id %>" aria-pressed="<%= post.likedByViewer ? 'true' : 'false' %>" aria-label="<%= post.likedByViewer ? 'Quitar me gusta' : 'Dar me gusta' %> a la publicación de <%= post.author.displayName %>. <%= post.likeCount %> me gusta">
+      <i class="bi <%= post.likedByViewer ? 'bi-heart-fill' : 'bi-heart' %> me-1" aria-hidden="true"></i>
+      <span data-like-label>Me gusta</span>
+      <span data-like-count><%= post.likeCount %></span>
+    </button>
+    <button class="btn btn-light rounded-pill post-favorite-btn <%= post.favoritedByViewer ? 'active' : '' %>" data-post-favorite="<%= post.id %>" aria-pressed="<%= post.favoritedByViewer ? 'true' : 'false' %>" aria-label="<%= post.favoritedByViewer ? 'Quitar de favoritos' : 'Guardar en favoritos' %> la publicación de <%= post.author.displayName %>">
+      <i class="bi <%= post.favoritedByViewer ? 'bi-bookmark-fill' : 'bi-bookmark' %> me-1" aria-hidden="true"></i>
+      <span data-favorite-label><%= post.favoritedByViewer ? 'Guardado' : 'Guardar' %></span>
+    </button>
+  </div>
+</div>

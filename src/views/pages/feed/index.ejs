@@ -1,0 +1,107 @@
+<section class="feed-editorial-shell" aria-labelledby="page-title">
+  <header class="visually-hidden">
+    <h1 class="page-title" id="page-title">Inicio de Curator</h1>
+  </header>
+  <div class="feed-editorial-grid">
+    <div class="feed-editorial-main">
+      <section class="card border-0 shadow-sm editorial-panel stories-panel" aria-labelledby="stories-title">
+        <div class="card-body">
+          <div class="editorial-panel-head mb-3 align-items-center d-flex justify-content-between gap-3">
+            <h2 class="panel-title mb-0" id="stories-title">Destacados</h2>
+            <button class="btn btn-light rounded-pill hero-refresh-btn" data-feed-refresh><i class="bi bi-arrow-clockwise me-1"></i>Actualizar</button>
+          </div>
+          <div class="stories-row" role="list" aria-label="Historias destacadas">
+            <% stories.forEach((story) => { %>
+              <a class="story-chip story-chip--<%= story.accent %>" href="/profile/<%= story.username %>" role="listitem">
+                <span class="story-avatar-ring">
+                  <img class="avatar" src="<%= story.avatarUrl %>" alt="Avatar de <%= story.displayName %>" />
+                </span>
+                <span class="story-copy"><strong><%= story.displayName %></strong></span>
+              </a>
+            <% }) %>
+          </div>
+        </div>
+      </section>
+
+      <section class="card border-0 shadow-sm editorial-panel composer-card" aria-labelledby="composer-title">
+        <div class="card-body">
+          <div class="composer-surface">
+            <img class="avatar avatar-lg" src="<%= currentUser.avatarUrl %>" alt="Avatar de <%= currentUser.displayName %>" />
+            <form method="post" action="/feed" id="feedComposer" class="composer-form" novalidate>
+              <h2 class="panel-title mb-0" id="composer-title">¿Qué querés compartir hoy, <%= currentUser.displayName.split(' ')[0] %>?</h2>
+              <label class="visually-hidden" for="feed-content">Contenido de la publicación</label>
+              <textarea id="feed-content" class="form-control" rows="3" name="content" placeholder="Compartí una novedad con tu red editorial..." required></textarea>
+              <label class="visually-hidden" for="feed-image-url">URL de imagen opcional</label>
+              <div class="composer-toolbar">
+                <input id="feed-image-url" class="form-control" name="imageUrl" inputmode="url" placeholder="URL de imagen opcional" />
+                <button class="btn btn-primary rounded-pill" type="submit"><span class="btn-label">Publicar</span><span class="spinner-border spinner-border-sm ms-2 d-none"></span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div id="feedList" class="feed-stage" aria-live="polite" aria-busy="false">
+        <%- include('../../partials/feed-list', { feed, currentUser }) %>
+      </div>
+    </div>
+
+    <aside class="feed-editorial-side" aria-label="Panel secundario del feed">
+      <section class="card border-0 shadow-sm editorial-widget editorial-widget--search">
+        <div class="card-body">
+          <div class="section-kicker mb-2">Curator</div>
+          <h2 class="panel-title h5 mb-3">Buscar</h2>
+          <form action="/search" method="get" role="search" aria-label="Buscar usuarios o contactos" class="feed-search-form">
+            <label class="visually-hidden" for="feed-search-input">Buscar usuarios o contactos</label>
+            <div class="input-group search-shell">
+              <span class="input-group-text border-0 bg-transparent" aria-hidden="true"><i class="bi bi-search"></i></span>
+              <input id="feed-search-input" class="form-control border-0 bg-transparent" type="search" name="q" placeholder="Buscar en Curator" />
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <% if (trends.length) { %>
+        <section class="card border-0 shadow-sm editorial-widget editorial-widget--trending" aria-labelledby="trends-title">
+          <div class="card-body">
+            <div class="section-kicker mb-2">Tendencias</div>
+            <h2 class="panel-title h5 mb-3" id="trends-title">Curadurías en movimiento</h2>
+            <div class="trend-stack">
+              <% trends.forEach((trend) => { %>
+                <article class="trend-card">
+                  <span class="trend-rank"><%= trend.rank %></span>
+                  <div>
+                    <div class="trend-label"><%= trend.label %></div>
+                    <h3 class="trend-title"><%= trend.title %></h3>
+                    <p class="trend-meta mb-0"><%= trend.meta %></p>
+                  </div>
+                </article>
+              <% }) %>
+            </div>
+          </div>
+        </section>
+      <% } %>
+
+      <% if (suggestions.length) { %>
+        <section class="card border-0 shadow-sm editorial-widget editorial-widget--suggestions" aria-labelledby="suggestions-title">
+          <div class="card-body">
+            <div class="section-kicker mb-2">Personas</div>
+            <h2 class="panel-title h5 mb-3" id="suggestions-title">Sugerencias para tu red</h2>
+            <div class="suggestion-stack">
+              <% suggestions.forEach((person) => { %>
+                <a class="suggestion-card" href="/profile/<%= person.username %>">
+                  <img class="avatar" src="<%= person.avatarUrl %>" alt="Avatar de <%= person.displayName %>" />
+                  <span class="suggestion-copy">
+                    <strong><%= person.displayName %></strong>
+                    <small>@<%= person.username %> · <%= person.tagline || person.location %></small>
+                  </span>
+                  <span class="suggestion-pill">Ver perfil</span>
+                </a>
+              <% }) %>
+            </div>
+          </div>
+        </section>
+      <% } %>
+    </aside>
+  </div>
+</section>

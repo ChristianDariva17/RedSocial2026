@@ -1,0 +1,12 @@
+<% if (!query) { %>
+  <%- include('./empty-state', { title: 'Buscá personas', message: 'En V1 solo buscamos usuarios y contactos, no posts.', icon: 'bi-search-heart' }) %>
+<% } else if (!results.length) { %>
+  <%- include('./empty-state', { title: 'Sin coincidencias', message: 'No encontramos usuarios o contactos para esa búsqueda.', icon: 'bi-emoji-frown' }) %>
+<% } else { %>
+  <div class="results-summary mb-3" role="status" aria-live="polite">Encontramos <strong><%= results.length %></strong> resultado<%= results.length === 1 ? '' : 's' %> para <span>"<%= query %>"</span>. Solo mostramos usuarios y contactos disponibles en esta demo.</div>
+  <div class="results-grid" role="list" aria-label="Resultados de búsqueda">
+    <% results.forEach((user) => { %>
+      <%- include('./contact-card', { user, showAddAction: !user.isOwnProfile && !user.isContact }) %>
+    <% }) %>
+  </div>
+<% } %>

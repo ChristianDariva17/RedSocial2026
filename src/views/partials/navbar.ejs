@@ -1,0 +1,91 @@
+<% const items = [
+  ['Inicio', '/feed', 'bi-house-door'],
+  ['Contactos', '/connections', 'bi-people'],
+  ['Guardados', '/favorites', 'bi-heart'],
+  ['Álbumes', '/albums', 'bi-images'],
+  ['Buscar', '/search', 'bi-search']
+]; %>
+
+<div class="sidebar-mobile-bar d-lg-none">
+  <a class="navbar-brand d-flex align-items-center gap-3 flex-grow-1" href="/feed">
+    <span class="brand-badge" aria-hidden="true"><i class="bi bi-circle-square"></i></span>
+    <span>
+      <span class="brand-wordmark d-block">Curator</span>
+      <span class="brand-subtitle d-none d-sm-block">red editorial</span>
+    </span>
+  </a>
+  <button class="navbar-toggler sidebar-mobile-trigger" type="button" data-bs-toggle="offcanvas" data-bs-target="#globalSidebar" aria-controls="globalSidebar" aria-label="Abrir navegación global">
+    <span class="sidebar-mobile-trigger-copy">Menú</span>
+    <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
+  </button>
+</div>
+
+<aside class="app-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="globalSidebar" aria-label="Navegación global">
+  <div class="offcanvas-header sidebar-offcanvas-header d-lg-none">
+    <div>
+      <div class="section-kicker mb-1">Navegación</div>
+      <h2 class="offcanvas-title sidebar-mobile-title">Panel global</h2>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#globalSidebar" aria-label="Cerrar navegación"></button>
+  </div>
+  <div class="offcanvas-body sidebar-shell">
+    <div class="sidebar-brand-panel">
+      <a class="navbar-brand d-flex align-items-center gap-3" href="/feed">
+        <span class="brand-badge" aria-hidden="true"><i class="bi bi-circle-square"></i></span>
+        <span>
+          <span class="brand-wordmark d-block">Curator</span>
+          <span class="brand-subtitle d-block">red editorial</span>
+        </span>
+      </a>
+      <p class="sidebar-brand-copy mb-0">Un espacio social más calmo para editoras, curadores y mentes visuales.</p>
+    </div>
+
+    <div class="sidebar-user-panel sidebar-user-panel--profile">
+      <img class="avatar avatar-xl" src="<%= currentUser.avatarUrl %>" alt="Avatar de <%= currentUser.displayName %>" />
+      <div>
+        <div class="section-kicker mb-1">Perfil</div>
+        <h2 class="panel-title h5 mb-1"><%= currentUser.displayName %></h2>
+        <p class="sidebar-user-handle mb-2">@<%= currentUser.username %></p>
+        <p class="sidebar-section-copy mb-0"><%= currentUser.bio %></p>
+      </div>
+    </div>
+
+    <nav class="sidebar-navigation" aria-label="Navegación principal">
+      <div class="sidebar-section-label">Menú</div>
+      <ul class="navbar-nav nav-pills-shell" aria-label="Secciones principales">
+        <% items.forEach(([label, href, icon]) => { const isActive = currentPath.startsWith(href); %>
+          <li class="nav-item">
+            <a class="nav-link <%= isActive ? 'active' : '' %>" href="<%= href %>" <%= isActive ? 'aria-current="page"' : '' %>>
+              <span class="nav-link-main">
+                <span class="nav-link-icon" aria-hidden="true"><i class="bi <%= icon %>"></i></span>
+                <span class="nav-link-label"><%= label %></span>
+              </span>
+              <% if (isActive) { %><span class="nav-active-indicator" aria-hidden="true"></span><span class="visually-hidden">Sección actual</span><% } %>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    </nav>
+
+    <div class="sidebar-search-panel">
+      <div class="sidebar-section-heading">
+        <div class="sidebar-section-label">Buscar</div>
+        <p class="sidebar-section-copy mb-0">Encontrá editoras, redactoras y colaboradoras dentro de Curator.</p>
+      </div>
+      <form class="nav-search" action="/search" method="get" role="search" aria-label="Buscar usuarios o contactos" data-search-form>
+        <div class="input-group search-shell">
+          <label class="visually-hidden" for="navbar-search-input">Buscar usuarios o contactos</label>
+          <span class="input-group-text border-0 bg-transparent" aria-hidden="true"><i class="bi bi-search"></i></span>
+          <input id="navbar-search-input" class="form-control border-0 bg-transparent" type="search" name="q" placeholder="Buscar en Curator" value="" autocomplete="off" data-search-input />
+        </div>
+      </form>
+    </div>
+
+    <div class="sidebar-user-panel sidebar-user-panel--footer">
+      <a class="btn btn-light rounded-pill w-100" href="/profile/<%= currentUser.username %>"><i class="bi bi-person me-2"></i>Mi perfil</a>
+      <form method="post" action="/logout" class="w-100">
+        <button class="btn btn-outline-secondary rounded-pill w-100" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,29 @@
+<% const formPrefix = formMode === 'login' ? 'login' : 'register'; %>
+<div class="card border-0 shadow-lg auth-card">
+  <div class="card-body p-4 p-lg-5">
+    <div class="section-kicker mb-2"><%= formMode === 'login' ? 'Qué bueno verte' : 'Crear acceso' %></div>
+    <h2 class="h3 fw-bold mb-2"><%= formMode === 'login' ? 'Ingresá a Curator' : 'Creá tu cuenta demo' %></h2>
+    <p class="text-secondary mb-4 auth-form-copy" id="<%= formPrefix %>-form-help"><%= formMode === 'login' ? 'Entrá con el usuario seed o con una cuenta creada durante esta sesión.' : 'Registrate para probar el flujo completo dentro de esta sesión temporal.' %></p>
+    <form method="post" action="<%= formMode === 'login' ? '/login' : '/register' %>" class="vstack gap-3" aria-describedby="<%= formPrefix %>-form-help">
+      <% if (formMode === 'register') { %>
+        <div>
+          <label class="form-label" for="register-display-name">Nombre visible</label>
+          <input id="register-display-name" class="form-control form-control-lg" name="displayName" autocomplete="name" required />
+        </div>
+      <% } %>
+      <div>
+        <label class="form-label" for="<%= formPrefix %>-username">Usuario</label>
+        <input id="<%= formPrefix %>-username" class="form-control form-control-lg" name="username" value="<%= seedCredentials?.username || '' %>" autocomplete="username" autocapitalize="off" spellcheck="false" required />
+      </div>
+      <div>
+        <label class="form-label" for="<%= formPrefix %>-email">Correo (opcional al ingresar)</label>
+        <input id="<%= formPrefix %>-email" class="form-control form-control-lg" name="email" type="email" autocomplete="email" />
+      </div>
+      <div>
+        <label class="form-label" for="<%= formPrefix %>-password">Contraseña</label>
+        <input id="<%= formPrefix %>-password" class="form-control form-control-lg" name="password" type="password" value="<%= seedCredentials?.password || '' %>" autocomplete="<%= formMode === 'login' ? 'current-password' : 'new-password' %>" required />
+      </div>
+      <button class="btn btn-primary btn-lg rounded-pill" type="submit"><%= formMode === 'login' ? 'Entrar al feed' : 'Registrarme' %></button>
+    </form>
+  </div>
+</div>

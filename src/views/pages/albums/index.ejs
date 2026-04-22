@@ -1,0 +1,26 @@
+<section class="page-shell page-shell-standard" aria-labelledby="page-title">
+  <div class="page-stack">
+    <div class="page-hero page-hero-split">
+      <div class="page-hero-content">
+        <div class="section-kicker mb-2">Álbumes</div>
+        <h1 class="page-title mb-3" id="page-title">Álbumes con <span class="page-title-emphasis">lectura clara</span></h1>
+        <p class="page-copy mb-0">Colecciones, portadas y accesos a galería ahora siguen el mismo lenguaje limpio del feed y las demás vistas principales.</p>
+      </div>
+      <div class="hero-metrics-grid">
+        <div class="hero-stat-card">
+          <strong><%= albums.length %></strong>
+          <span>colecciones disponibles</span>
+        </div>
+        <div class="hero-stat-card">
+          <strong><%= albums.reduce((total, album) => total + album.photos.length, 0) %></strong>
+          <span>fotos visibles</span>
+        </div>
+      </div>
+    </div>
+    <div class="albums-grid">
+      <% albums.forEach((album) => { %>
+        <%- include('../../partials/album-card', { album }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>

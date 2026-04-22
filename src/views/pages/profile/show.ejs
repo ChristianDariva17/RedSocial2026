@@ -1,0 +1,55 @@
+<section class="page-shell page-shell-standard profile-shell" aria-labelledby="page-title" data-profile-mobile-shell>
+  <div class="page-main-grid page-main-grid--sidebar">
+    <div class="page-column-stack page-column-sticky">
+      <%- include('../../partials/sidebar-profile', { profile, stats }) %>
+    </div>
+    <div class="page-column-stack">
+      <section class="page-hero page-hero-split" aria-labelledby="profile-overview-title">
+        <div class="page-hero-content">
+          <div class="section-kicker mb-2">Resumen del perfil</div>
+          <h2 class="panel-title mb-2" id="profile-overview-title"><%= profile.isOwnProfile ? 'Tu perfil dentro del mismo sistema Curator' : 'Un perfil con lectura clara y ordenada' %></h2>
+          <p class="page-copy mb-0"><%= profile.isOwnProfile ? 'Editá identidad, revisá actividad y mantené todo dentro de una jerarquía visual más sobria y consistente.' : 'Bio, métricas y actividad reciente ahora comparten la misma grilla, espaciado y tono luminoso del resto de las vistas.' %></p>
+        </div>
+        <div class="hero-metrics-grid">
+          <div class="hero-stat-card"><strong><%= stats.posts %></strong><span>posts publicados</span></div>
+          <div class="hero-stat-card"><strong><%= stats.contacts %></strong><span>contactos activos</span></div>
+          <div class="hero-stat-card"><strong><%= stats.albums %></strong><span>álbumes visibles</span></div>
+          <div class="hero-stat-card"><strong><%= profile.isOwnProfile ? 'titular' : 'visita' %></strong><span>modo de lectura</span></div>
+        </div>
+      </section>
+      <% if (profile.isOwnProfile) { %>
+        <div class="card border-0 shadow-sm search-panel">
+          <div class="card-body p-4">
+            <div class="section-kicker mb-2">Edición del perfil</div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-3 profile-edit-header">
+              <h2 class="panel-title mb-0">Editar perfil</h2>
+              <span class="badge rounded-pill badge-soft-neutral">Solo en memoria</span>
+            </div>
+            <form id="profileForm" data-profile-form="<%= profile.username %>" class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="profile-display-name">Nombre visible</label><input id="profile-display-name" class="form-control" name="displayName" value="<%= profile.displayName %>" required /></div>
+              <div class="col-md-6"><label class="form-label" for="profile-avatar-url">URL del avatar</label><input id="profile-avatar-url" class="form-control" name="avatarUrl" value="<%= profile.avatarUrl %>" /></div>
+              <div class="col-md-6"><label class="form-label" for="profile-location">Ubicación</label><input id="profile-location" class="form-control" name="location" value="<%= profile.location %>" /></div>
+              <div class="col-12"><label class="form-label" for="profile-bio">Bio</label><textarea id="profile-bio" class="form-control" rows="4" name="bio"><%= profile.bio %></textarea></div>
+              <div class="col-12 profile-form-actions" data-profile-mobile-actions><button class="btn btn-primary rounded-pill" type="submit">Guardar cambios</button></div>
+            </form>
+          </div>
+        </div>
+      <% } %>
+      <div class="card border-0 shadow-sm search-panel">
+          <div class="card-body p-4">
+          <div class="section-kicker mb-2">Actividad reciente</div>
+          <h2 class="panel-title mb-3">Actividad reciente</h2>
+          <% if (!recentPosts.length) { %>
+            <%- include('../../partials/empty-state', { title: 'Sin actividad todavía', message: 'Este perfil todavía no publicó nada.', icon: 'bi-journal-x' }) %>
+          <% } else { %>
+             <div class="vstack gap-3" role="list" aria-label="Actividad reciente de <%= profile.displayName %>">
+              <% recentPosts.forEach((post) => { %>
+                <%- include('../../partials/post-card', { post: { ...post, author: profile, likeCount: post.likeUserIds.length, favoriteCount: post.favoriteUserIds.length, likedByViewer: post.likeUserIds.includes(currentUser.id), favoritedByViewer: post.favoriteUserIds.includes(currentUser.id) } }) %>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+<% if (!feed.length) { %>
+  <%- include('./empty-state', { title: 'Todavía no hay publicaciones', message: 'Publicá algo para abrir la conversación.', icon: 'bi-chat-square-heart' }) %>
+<% } %>
+<div class="vstack gap-3 timeline-stack" role="list" aria-label="Publicaciones">
+  <% feed.forEach((post) => { %>
+    <%- include('./post-card', { post, currentUser }) %>
+  <% }) %>
+</div>

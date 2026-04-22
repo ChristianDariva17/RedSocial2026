@@ -1,0 +1,25 @@
+<aside class="card border-0 shadow-sm sticky-lg-top sidebar-card" aria-labelledby="page-title">
+  <div class="card-body p-4">
+    <div class="sidebar-profile-head mb-4">
+      <div class="section-kicker"><%= profile.isOwnProfile ? 'Tu espacio' : 'Perfil público' %></div>
+      <span class="profile-summary-label"><%= profile.isOwnProfile ? 'editable' : 'solo lectura' %></span>
+      <img class="avatar avatar-xl" src="<%= profile.avatarUrl %>" alt="Avatar de <%= profile.displayName %>" />
+      <div>
+        <h1 class="panel-title mb-1" id="page-title"><%= profile.displayName %></h1>
+        <p class="text-secondary mb-2">@<%= profile.username %> · <%= profile.location %></p>
+        <p class="mb-0 sidebar-profile-copy"><%= profile.bio %></p>
+      </div>
+    </div>
+    <div class="sidebar-profile-stats">
+      <div class="row g-3 text-center">
+        <div class="col-4"><div class="metric-card"><strong><%= stats.posts %></strong><span>Publicaciones</span></div></div>
+        <div class="col-4"><div class="metric-card"><strong><%= stats.contacts %></strong><span>Contactos</span></div></div>
+        <div class="col-4"><div class="metric-card"><strong><%= stats.albums %></strong><span>Álbumes</span></div></div>
+      </div>
+      <div class="profile-metric-tape">
+        <div class="profile-metric-row"><span>estado</span><strong><%= profile.isOwnProfile ? 'Modo titular' : 'Vista visitante' %></strong></div>
+        <div class="profile-metric-row"><span>foco</span><strong><%= profile.location || 'Remoto' %></strong></div>
+      </div>
+    </div>
+  </div>
+</aside>

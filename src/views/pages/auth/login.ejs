@@ -1,0 +1,35 @@
+<section class="auth-shell auth-shell-curator min-vh-100 d-flex align-items-center" aria-labelledby="page-title">
+  <div class="container auth-curator-container">
+    <div class="row align-items-center g-4 g-xl-5 auth-layout-row">
+      <div class="col-lg-6 order-2 order-lg-1">
+        <div class="auth-curator-copy">
+          <span class="hero-pill mb-3">Espacio demo de Curator</span>
+          <h1 class="hero-display mb-3" id="page-title">Una entrada clara para todo REDS.</h1>
+          <p class="lead mb-4">Ingreso, registro y navegación viven ahora dentro del mismo sistema visual: limpio, luminoso y consistente con el feed, perfiles, favoritos y galerías.</p>
+          <div class="hero-inline-meta mb-4" aria-label="Características de la demo">
+            <span><i class="bi bi-grid-1x2 me-1"></i>Shell SSR consistente</span>
+            <span><i class="bi bi-phone me-1"></i>Responsive mobile y tablet</span>
+            <span><i class="bi bi-database-slash me-1"></i>Estado en memoria</span>
+          </div>
+          <div class="auth-curator-notes" role="list" aria-label="Notas de ingreso">
+            <article class="auth-note-card" role="listitem">
+              <strong>Experiencia unificada</strong>
+              <span>El acceso ya conversa visualmente con el resto de las vistas Curator.</span>
+            </article>
+            <article class="auth-note-card" role="listitem">
+              <strong>Demo efímera</strong>
+              <span>Todo vuelve al estado inicial cuando reiniciás el servidor.</span>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 ms-lg-auto order-1 order-lg-2">
+        <div class="vstack gap-3 login-stack">
+          <%- include('../../partials/auth-form', { formMode: 'login', seedCredentials }) %>
+          <%- include('../../partials/auth-form', { formMode: 'register', seedCredentials: null }) %>
+        </div>
+        <div class="text-center mt-3 small auth-seed-note" aria-label="Credenciales demo iniciales">Usuario demo: <%= seedCredentials.username %> / <%= seedCredentials.password %></div>
+      </div>
+    </div>
+  </div>
+</section>

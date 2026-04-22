@@ -1,0 +1,17 @@
+<article class="card border-0 shadow-sm h-100 album-card">
+  <img class="card-img-top album-cover" src="<%= album.photos[0]?.url %>" alt="Portada del álbum <%= album.title %> de <%= album.owner.displayName %>" />
+  <div class="card-body p-4 album-card-body">
+    <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+      <div>
+        <div class="section-kicker mb-2"><%= album.owner.displayName %></div>
+        <h3 class="h4 mb-2"><a class="album-title-link text-dark" href="/albums/<%= album.id %>"><%= album.title %></a></h3>
+        <p class="album-card-copy text-secondary mb-0"><%= album.description %></p>
+      </div>
+      <span class="contact-badge">galería</span>
+    </div>
+    <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+      <span class="small text-secondary"><%= album.photos.length %> imágenes curadas</span>
+      <a class="btn btn-outline-primary rounded-pill" href="/albums/<%= album.id %>">Abrir galería</a>
+    </div>
+  </div>
+</article>
